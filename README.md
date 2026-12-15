@@ -5,6 +5,7 @@
 GitHub API를 연동하여 저장소 목록을 동적으로 렌더링합니다.
 
 ## 수행 폴더 구조
+```
 1-1/
 ├── index.html
 ├── css/
@@ -17,6 +18,7 @@ GitHub API를 연동하여 저장소 목록을 동적으로 렌더링합니다.
 │   ├── mobile.png
 │   └── mypic.jpg
 └── README.md
+```
 
 
 ## 사용 기술
