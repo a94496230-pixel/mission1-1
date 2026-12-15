@@ -22,6 +22,20 @@ https://a94496230-pixel.github.io/mission1-1
 - GitHub API 연동 (로딩/성공/에러/빈 상태 UI)
 - 폼 유효성 검사 (필수값, 이메일 형식)
 
+## 페이지 구조 (시맨틱 마크업)
+
+\`\`\`
+<header>        — 로고와 네비게이션을 담는 페이지 상단 영역
+  <nav>         — About, Skills, Projects, Contact로 이동하는 메뉴
+</header>
+<main>          — 페이지의 핵심 콘텐츠 전체를 감싸는 영역
+  <section>     — Hero, About, Skills, Projects, Contact 각 구역
+  <article>     — GitHub API로 동적 생성되는 프로젝트 카드 하나하나
+</main>
+<footer>        — 저작권 정보와 GitHub 링크를 담는 페이지 하단 영역
+\`\`\`
+
+
 ## 보너스 미션: 타이핑 효과 
 
 Hero 섹션의 제목과 부제목이 한 글자씩 순서대로 나타나는 타자기 효과를 구현했다.
