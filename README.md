@@ -24,16 +24,42 @@ https://a94496230-pixel.github.io/mission1-1
 
 ## 페이지 구조 (시맨틱 마크업)
 
-\`\`\`
-<header>        — 로고와 네비게이션을 담는 페이지 상단 영역
-  <nav>         — About, Skills, Projects, Contact로 이동하는 메뉴
+## 페이지 구조 (시맨틱 마크업)
+
+```text
+<header>
+  <nav>메뉴 (About, Skills, Projects, Contact)</nav>
+  다크 모드 토글, 햄버거 메뉴
 </header>
-<main>          — 페이지의 핵심 콘텐츠 전체를 감싸는 영역
-  <section>     — Hero, About, Skills, Projects, Contact 각 구역
-  <article>     — GitHub API로 동적 생성되는 프로젝트 카드 하나하나
+
+<main>
+  <section id="hero">
+    제목, 한 줄 소개, CTA 버튼
+  </section>
+  
+  <section id="about">
+    프로필 사진, 자기소개 텍스트
+  </section>
+  
+  <section id="skills">
+    기술 스택 태그 (HTML, CSS, JavaScript 등)
+  </section>
+  
+  <section id="projects">
+    <article class="project-card">카드 1</article>
+    <article class="project-card">카드 2</article>
+  </section>
+  
+  <section id="contact">
+    폼 (이름, 이메일, 메시지)
+  </section>
 </main>
-<footer>        — 저작권 정보와 GitHub 링크를 담는 페이지 하단 영역
-\`\`\`
+
+<footer>
+  저작권 정보, GitHub 링크
+</footer>
+```
+
 
 
 ## 보너스 미션: 타이핑 효과 
