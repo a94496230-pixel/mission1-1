@@ -20,7 +20,6 @@ GitHub API를 연동하여 저장소 목록을 동적으로 렌더링합니다.
 └── README.md
 ```
 
-
 ## 사용 기술
 - HTML5 (시맨틱 마크업)
 - CSS3 (Flexbox, Grid, CSS 변수, 미디어 쿼리)
@@ -119,3 +118,102 @@ Hero 섹션의 제목과 부제목이 한 글자씩 순서대로 나타나는 �
 ### 모바일
 ![모바일](images/mobile.png)
 
+
+## 기술 선택 근거
+
+### 1. 모바일 퍼스트 반응형 디자인
+
+**선택 이유**
+- 전 세계 웹 사용의 60% 이상이 모바일
+- 작은 화면부터 큰 화면으로 확장하는 것이 개발 효율이 더 높음
+- 모바일 CSS를 기본값으로 두고 필요할 때만 추가 (데스크톱 @media)
+
+**구현 방식**
+```
+```css
+/* 모바일 기본값 */
+.about__content {
+  flex-direction: column;
+}
+
+/* 데스크톱에서 추가 (768px 이상) */
+@media (min-width: 768px) {
+  .about__content {
+    flex-direction: row;
+  }
+}
+```
+
+### 상태 관리: 변수 vs 상태 객체
+
+**상태객체 사용 이유**
+- 모든 상태가 한 객체에 모여있어 추적이 쉬움
+- 새로운 상태 추가가 간단
+- 버그 발생 시 상태 객체만 확인하면 됨
+
+**그럼에도 사용하지 않은 이유**
+- 미션 요구사항이 단순: 요구사항: 3가지 이상의 "상태 → 렌더링" 흐름만 필요(복잡한 상태관리 불필요)
+- 함수 매개변수로 충분
+- 불필요한 복잡성 제거(상태객체를 만드는 것이 코드가 더 길고 복잡해짐)
+
+### Flexbox vs Grid 선택 근거
+
+**Flexbox 사용처**
+- Header, Hero, About, Skills, Contact, Footer
+- 이유: 1차원 배치 (한 줄 또는 한 열)
+- 메뉴는 가로 배치, 폼 필드는 세로 배치
+
+**Grid 사용처**
+- Projects 카드 목록
+- 이유: 2차원 배치 (행과 열) 필요
+- 같은 행의 모든 카드 높이를 자동 정렬 (반응형 필수)
+- `repeat(auto-fit, minmax(280px, 1fr))` → 화면에 맞춰 열 개수 자동 조정
+
+### 다크 모드 테마 전환 시 상태 적용 대상
+
+**상태 저장 위치: html 태그의 data-theme 속성**
+```
+<!-- 라이트 모드 (기본값) -->
+<html lang="ko" data-theme="light">
+
+<!-- 다크 모드로 전환됨 -->
+<html lang="ko" data-theme="dark">
+```
+
+**상태 전환 흐름**
+1. 사용자가 🌙 버튼 클릭
+2. html.setAttribute('data-theme', 'dark') 실행
+3. CSS의 [data-theme="dark"] 선택자 활성화
+4. 모든 색상 변수(--color-bg, --color-text 등) 자동 교체
+5. 화면 전체 색상 즉시 변경
+
+**왜 최상위 html태그인가?**
+- 페이지 전체에 영향을 주려면 최상위부터 적용
+- CSS 계단식(Cascade)으로 모든 하위 요소에 전파
+```
+:root {
+  --color-bg: #ffffff;      /* 라이트 모드 */
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f172a;      /* 다크 모드 */
+}
+```
+
+### addEventListener 사용 이유
+
+**HTML onclick 속성을 사용하지 않는 이유**
+- HTML과 JavaScript가 섞여있음 (코드 구조 불명확)
+- 같은 요소에 여러 이벤트 추가 불가
+- 나중에 이벤트를 제거하기 어려움
+- 코드 재사용성 낮음
+
+**addEventListener의 장점**
+- HTML과 JavaScript 분리 → 코드 구조 명확
+- 같은 요소에 여러 이벤트 추가 가능 → 유연성
+- 이벤트 제거 가능 (removeEventListener) → 메모리 관리
+- 이벤트 위임 등 고급 기능 사용 가능 → 확장성
+- 재사용성 → 같은 함수를 여러 요소에 연결 가능
+
+**결론**
+- addEventListener는 HTML과 JavaScript를 분리하고, 같은 함수를 여러 요소에 연결할 수 있으며, 나중에 이벤트를 제거하고 고급 기능을 사용할 수 있어 가장 유연하고 효율적인 방식입니다.
