@@ -182,3 +182,35 @@ const fetchProjects = async () => {
 };
 
 fetchProjects();
+
+// ===========================
+// 타이핑 효과
+// ===========================
+const typingSubtitle = document.querySelector('.hero__subtitle');
+const subtitleText = typingSubtitle.textContent;
+typingSubtitle.textContent = '';
+
+const sequences = [
+  { el: document.querySelector('#typing-before'), text: '안녕하세요, ' },
+  { el: document.querySelector('#typing-name'), text: '김경민' },
+  { el: document.querySelector('#typing-after'), text: '입니다.' },
+  { el: typingSubtitle, text: subtitleText },
+];
+
+let si = 0;
+let ci = 0;
+
+const type = () => {
+  if (si >= sequences.length) return;
+  const { el, text } = sequences[si];
+  if (ci < text.length) {
+    el.textContent += text[ci++];
+    setTimeout(type, 80);
+  } else {
+    si++;
+    ci = 0;
+    setTimeout(type, si === 3 ? 300 : 80);
+  }
+};
+
+type();
