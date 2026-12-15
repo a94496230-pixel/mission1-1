@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 헤더 & 네비게이션 -->
+  <header id="header">
+    <nav class="nav">
+      <a href="#hero" class="nav__logo">경민</a>
+      <ul class="nav__menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button id="theme-toggle" aria-label="다크 모드 토글">🌙</button>
+        <button id="hamburger" aria-label="메뉴 열기">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero 섹션 -->
+    <section id="hero" class="section hero">
+      <h1 class="hero__title">안녕하세요, <span class="hero__name">김경민</span>입니다.</h1>
+      <p class="hero__subtitle">GN루키마리너_김경민</p>
+      <div class="hero__cta">
+        <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+        <a href="#contact" class="btn btn--secondary">연락하기</a>
+      </div>
+    </section>
+
+    <!-- About 섹션 -->
+    <section id="about" class="section about fade-in">
+      <h2 class="section__title">About Me</h2>
+      <div class="about__content">
+        <img src="images/profile.jpg" alt="프로필 사진" class="about__image" />
+        <p class="about__text">Codyssey AI 올인원에서 1-1 미션을 수행중인 김경민 입니다.</p>
+      </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section id="skills" class="section skills fade-in">
+      <h2 class="section__title">Skills</h2>
+      <ul class="skills__list">
+        <li class="skills__item">HTML</li>
+        <li class="skills__item">CSS</li>
+        <li class="skills__item">JavaScript</li>
+      </ul>
+    </section>
+
+    <!-- Projects 섹션 -->
+    <section id="projects" class="section projects fade-in">
+      <h2 class="section__title">Projects</h2>
+      <div id="projects-container">
+        <!-- GitHub API로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="section contact fade-in">
+      <h2 class="section__title">Contact</h2>
+      <form id="contact-form" novalidate>
+        <div class="form__group">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" placeholder="이름을 입력하세요" />
+          <span class="form__error" id="name-error"></span>
+        </div>
+        <div class="form__group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" placeholder="이메일을 입력하세요" />
+          <span class="form__error" id="email-error"></span>
+        </div>
+        <div class="form__group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" placeholder="메시지를 입력하세요"></textarea>
+          <span class="form__error" id="message-error"></span>
+        </div>
+        <button type="submit" class="btn btn--primary">보내기</button>
+        <p id="form-success" class="form__success" hidden>메시지가 전송되었습니다!</p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button id="scroll-top" aria-label="맨 위로">↑</button>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <p>&copy; 2026 이름. All rights reserved.</p>
+    <div class="footer__links">
+      <a href="https://github.com/a94496230-pixel" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
