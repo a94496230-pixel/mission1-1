@@ -4,6 +4,21 @@
 순수 HTML/CSS/JavaScript로 만든 반응형 포트폴리오 웹사이트입니다.
 GitHub API를 연동하여 저장소 목록을 동적으로 렌더링합니다.
 
+## 수행 폴더 구조
+1-1/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── images/
+│   ├── desktop_dark.png
+│   ├── desktop_light.png
+│   ├── mobile.png
+│   └── mypic.jpg
+└── README.md
+
+
 ## 사용 기술
 - HTML5 (시맨틱 마크업)
 - CSS3 (Flexbox, Grid, CSS 변수, 미디어 쿼리)
@@ -59,7 +74,6 @@ https://a94496230-pixel.github.io/mission1-1
   저작권 정보, GitHub 링크
 </footer>
 ```
-
 
 
 ## 보너스 미션: 타이핑 효과 
