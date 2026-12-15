@@ -23,7 +23,11 @@ https://a94496230-pixel.github.io/mission1-1
 - 폼 유효성 검사 (필수값, 이메일 형식)
 
 ## 스크린샷
-<!-- 아래에 스크린샷을 추가하세요 -->
+
 ### 데스크톱
-### 모바일
+![데스크톱](images/desktop_light.png)
 ### 다크 모드
+![다크 모드](images/desktop_dark.png)
+### 모바일
+![모바일](images/mobile.png)
+
